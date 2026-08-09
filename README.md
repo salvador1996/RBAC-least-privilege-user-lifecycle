@@ -90,12 +90,9 @@ flowchart TD
 
 ## Implementation Steps (look title **Variables**  for any "$VARIABLE")
 
---> : **file / Script**
-  + : **screenshot**
-
 
 - create a resource group **rg-iam-dev-weu-00** : 
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-01_Resource-group-creation.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-01_Resource-group-creation.JPG
 
 - Create 3 Entra ID users: "Dev User" , "Ops User", "Readonly User" :
     
@@ -108,12 +105,12 @@ flowchart TD
         --mail-nickname "user.name"
     ```
 
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-02-DevUser-Creation.JPG
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-03-All_User.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-02-DevUser-Creation.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-03-All_User.JPG
 
 - Retrieve and store the object ID and all others necessary variables:
-    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/p2-vars.sh
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-04-Variables-file.JPG 
+    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/p2-vars.sh
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-04-Variables-file.JPG 
 
 - Assign built-in roles scoped to **rg-iam-dev-weu-00** :
     ```bash
@@ -123,11 +120,11 @@ flowchart TD
         --scope "SCOPE"
     ```
 
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-05-role-assignment-Dev_User.JPG 
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-06-role-assignment-Ops_User.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-05-role-assignment-Dev_User.JPG 
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-06-role-assignment-Ops_User.JPG
 
 - Write and Assign a custom role **VM restart role** :
-    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/vm-restart-role.json
+    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/vm-restart-role.json
 
     + Replace the placeholder with your real subscription ID
       ```bash
@@ -146,21 +143,21 @@ flowchart TD
               --role "VM Restart Operator" \
               --scope "SCOPE"
         ```
-        + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-09-all-user-and-roles.JPG
-        + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-10-OPS_USER-Roles.JPG
+        + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-09-all-user-and-roles.JPG
+        + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-10-OPS_USER-Roles.JPG
 
 - Configure just-in-time access with PIM (i didn't test it)
 
 - Script the leaver process — revoke all access:
-    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/leaver.sh
+    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/leaver.sh
 
    - Run the learver Script for "Readonly User" 
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-11-Readonly_user-Script-execution.JPG
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-12-Verification-of-Leaver-Script.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-11-Readonly_user-Script-execution.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-12-Verification-of-Leaver-Script.JPG
 
    - Check the Audit File that was created
-    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/leaver-audit-readonly.user@salvadorpouatougmx.onmicrosoft.com-20260807.json
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-13-Audit_file.JPG
+    --> https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/leaver-audit-readonly.user@salvadorpouatougmx.onmicrosoft.com-20260807.json
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-13-Audit_file.JPG
 
 
 
@@ -177,7 +174,7 @@ I'm a beginner, so this is written from that perspective — I'm sharing it in c
 
  - Problem:
     While creating a custom role, I initially used the variable **$SUBSCRIPTION_ID** directly inside the **JSON file**. This did not work because Azure CLI does not interpret shell variables inside JSON files.
-    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-07-Problem-at-Custom-Role-Definition.JPG
+    + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-07-Problem-at-Custom-Role-Definition.JPG
 
  - Resolution:
   I replaced the variable in the JSON file with a placeholder value **PLACEHOLDER** and dynamically injected the actual value using the following command before creating the role:
@@ -186,7 +183,7 @@ I'm a beginner, so this is written from that perspective — I'm sharing it in c
     sed -i "s/PLACEHOLDER/$SUBSCRIPTION_ID/" vm-restart-role.json
   ```
   This ensures the correct subscription ID is inserted into the file before execution.
-  + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/screenshots/image-08-Custom-Role-Creation.JPG
+  + https://github.com/salvador1996/RBAC-least-privilege-user-lifecycle/blob/main/screenshots/image-08-Custom-Role-Creation.JPG
 
 ### 2. Feature Limitations on Azure Free Subscription
 
