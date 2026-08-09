@@ -1,0 +1,17 @@
+{
+    "Name": "VM Restart Operator",
+    "Description": "can restart and deallocate Vms but cannot create or delete them",
+    "Actions": [
+        "Microsoft.Compute/virtualMachines/read",
+        "Microsoft.Compute/virtualMachines/start/action",
+        "Microsoft.Compute/virtualMachines/restart/action",
+        "Microsoft.Compute/virtualMachines/deallocate/action",
+        "Microsoft.Resources/subscriptions/resourceGroups/read"
+    ],
+    "NotActions": [],
+    "DataActions": [],
+    "NotDataActions": [],
+    "AssignableScopes": [
+       "/subscriptions/905c796b-33cf-49a8-a9e5-a0cdc6041cdf"
+    ]
+}
